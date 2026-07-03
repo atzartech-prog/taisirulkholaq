@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taisirul Kholaq - Aplikasi Belajar Akhlak Interaktif</title>
+  <meta name="description" content="Pelajari nilai-nilai luhur moral Islam dari Kitab Taisirul Kholaq secara mudah dan interaktif. Lengkap dengan teks Arab, terjemahan, penjelasan, kuis harian, dan buku refleksi diri.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mobile Nav Toggle -->
+  <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-container">
+          <div class="logo-icon">ت</div>
+          <div class="logo-text">
+            <h1>Taisirul Kholaq</h1>
+            <p>Penyederhanaan Akhlak</p>
+          </div>
+        </div>
+
+        <nav>
+          <ul class="sidebar-menu">
+            <li class="menu-item active" data-target="dashboard">
+              <button>
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Beranda
+              </button>
+            </li>
+            <li class="menu-item" data-target="chapters">
+              <button>
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
+                Daftar Pelajaran
+              </button>
+            </li>
+            <li class="menu-item" data-target="global-quiz">
+              <button>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                Kuis Utama
+              </button>
+            </li>
+            <li class="menu-item" data-target="glossary">
+              <button>
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Kamus Akhlak
+              </button>
+            </li>
+            <li class="menu-item" data-target="reflections">
+              <button>
+                <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Buku Refleksi
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- User Progress Widget -->
+      <div class="progress-widget">
+        <div class="progress-widget-header">
+          <span>Progres Belajar</span>
+          <span class="progress-percent" id="sidebar-progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="sidebar-progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="global-search" placeholder="Cari pelajaran, istilah, arti...">
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="theme-toggle" aria-label="Ganti Tema">
+            <!-- Moon Icon -->
+            <svg id="theme-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="welcome-hero">
+          <div class="hero-text">
+            <span class="hero-badge">Kitab Klasik Akhlak</span>
+            <h2 id="hero-title">Taisirul Kholaq</h2>
+            <p id="hero-desc">Penyederhanaan materi akhlak karimah untuk bekal kehidupan yang harmonis. Belajar dengan terjemahan kata per kata, amalan nyata, kuis, dan jurnal harian.</p>
+            <button class="hero-btn" onclick="navigateTo('chapters')">Mulai Belajar Sekarang</button>
+          </div>
+          <div class="hero-illustration">📖</div>
+        </div>
+
+        <!-- Statistics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+              <h3 id="stat-chapters-read">0/10</h3>
+              <p>Bab Selesai Dibaca</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-info">
+              <h3 id="stat-quiz-score">0</h3>
+              <p>Poin Kuis Terkumpul</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✍️</div>
+            <div class="stat-info">
+              <h3 id="stat-reflections-count">0</h3>
+              <p>Catatan Refleksi Diri</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent/Quick Start -->
+        <div class="section-title">
+          <h3>Pelajaran Terpopuler</h3>
+        </div>
+        <div class="chapters-grid" id="dashboard-popular-chapters">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- VIEW: CHAPTERS LIST -->
+      <section id="view-chapters" class="view-section">
+        <div class="section-title">
+          <h3>Semua Pelajaran</h3>
+        </div>
+        <div class="chapters-grid" id="chapters-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- VIEW: CHAPTER DETAIL -->
+      <section id="view-chapter-detail" class="view-section">
+        <div class="back-nav-container">
+          <button class="back-btn" onclick="navigateTo('chapters')">
+            <svg viewBox="0 0 24 24" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Kembali ke Daftar Pelajaran
+          </button>
+        </div>
+
+        <div class="chapter-detail-card">
+          <div class="detail-header">
+            <div class="detail-title">
+              <h2 id="det-title">Judul Bab</h2>
+              <p id="det-subtitle">Bab X dari Kitab Taisirul Kholaq</p>
+            </div>
+            <div class="detail-arabic-title" id="det-arabic-title">العربية</div>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="detail-tabs">
+            <button class="tab-btn active" onclick="switchDetailTab('text-translate')">Teks & Terjemah</button>
+            <button class="tab-btn" onclick="switchDetailTab('explanation')">Penjelasan & Amalan</button>
+            <button class="tab-btn" onclick="switchDetailTab('mini-quiz')">Kuis Kilat</button>
+          </div>
+
+          <!-- Tab Pane: Text & Translate -->
+          <div class="tab-pane active" id="pane-text-translate">
+            <div class="arabic-box" id="det-arabic-text">Teks arab akan dimuat di sini...</div>
+            
+            <h5 style="margin-bottom: 0.5rem; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted);">Transliterasi</h5>
+            <div class="transliteration-box" id="det-transliteration">Transliterasi latin...</div>
+            
+            <h5 style="margin-bottom: 0.5rem; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted);">Terjemahan Indonesia</h5>
+            <div class="translation-box" id="det-translation">Terjemahan isi bab...</div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+              <button class="hero-btn" onclick="markAsRead(activeChapterId)">Tandai Selesai Dibaca</button>
+              <button class="back-btn" style="border-color: var(--accent); color: var(--accent);" onclick="switchDetailTab('explanation')">
+                Lanjut ke Penjelasan
+                <svg viewBox="0 0 24 24" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Pane: Explanation -->
+          <div class="tab-pane" id="pane-explanation">
+            <h4 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; color: var(--accent);">Poin-Poin Penting Pelajaran</h4>
+            <div class="explanation-list" id="det-explanation-list">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Daily Application Practice -->
+            <div class="daily-application-card">
+              <h4>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Amalan Harian (Praktik Nyata)
+              </h4>
+              <ul class="application-list" id="det-application-list">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+              <button class="back-btn" onclick="switchDetailTab('text-translate')">Sebelumnya</button>
+              <button class="hero-btn" onclick="switchDetailTab('mini-quiz')">Kerjakan Kuis Kilat</button>
+            </div>
+          </div>
+
+          <!-- Tab Pane: Mini Quiz -->
+          <div class="tab-pane" id="pane-mini-quiz">
+            <div id="mini-quiz-content">
+              <!-- Active Chapter Quiz questions rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW: GLOBAL QUIZ -->
+      <section id="view-global-quiz" class="view-section">
+        <div class="section-title">
+          <h3>Kuis Utama Akhlak</h3>
+        </div>
+        
+        <div class="global-quiz-welcome" id="global-quiz-welcome-screen">
+          <div class="global-quiz-icon">🏆</div>
+          <h3>Uji Pemahaman Komprehensif</h3>
+          <p>Uji sejauh mana Anda memahami nilai-nilai akhlak dalam seluruh Kitab Taisirul Kholaq. Kuis ini terdiri dari soal-soal acak dari setiap bab yang telah dipelajari.</p>
+          <button class="start-global-quiz-btn" onclick="startGlobalQuiz()">Mulai Kuis Utama</button>
+        </div>
+
+        <div class="chapter-detail-card" id="global-quiz-play-screen" style="display: none; max-width: 700px; margin: 0 auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+            <h4 id="global-quiz-progress-text" style="font-weight: 700;">Pertanyaan 1 dari 10</h4>
+            <span id="global-quiz-timer" style="font-size: 0.9rem; font-weight: 700; color: var(--warning); background-color: var(--warning-light); padding: 0.25rem 0.75rem; border-radius: 50px;">Skor: 0</span>
+          </div>
+
+          <div id="global-quiz-question-box">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: GLOSSARY -->
+      <section id="view-glossary" class="view-section">
+        <div class="section-title">
+          <h3>Kamus Istilah Akhlak</h3>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px;">
+          Kumpulan definisi dan penjelasan singkat istilah akhlak penting yang tertuang dalam Kitab Taisirul Kholaq untuk memudahkan hafalan dan pemahaman Anda.
+        </p>
+
+        <div class="glossary-grid" id="glossary-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- VIEW: REFLECTION JOURNAL -->
+      <section id="view-reflections" class="view-section">
+        <div class="section-title">
+          <h3>Buku Refleksi Akhlak</h3>
+        </div>
+        
+        <div class="reflection-intro">
+          <p>Kunci keberhasilan mempelajari akhlak adalah mempraktikkannya. Gunakan buku harian digital ini untuk mencatat tindakan, tantangan, atau perubahan sikap yang Anda rasakan setelah mempelajari bab tertentu.</p>
+        </div>
+
+        <!-- Reflection Editor -->
+        <div class="reflection-editor-card">
+          <h4>Tulis Refleksi Hari Ini</h4>
+          <form id="reflection-form" onsubmit="saveReflection(event)">
+            <div class="reflection-form-group">
+              <label for="reflection-topic">Pilih Pelajaran Akhlak Terkait</label>
+              <select id="reflection-topic" required>
+                <!-- Filled dynamically by JS -->
+              </select>
+            </div>
+            
+            <div class="reflection-form-group">
+              <label for="reflection-text">Apa yang telah Anda lakukan hari ini untuk menerapkan akhlak ini? Apa tantangan Anda?</label>
+              <textarea id="reflection-text" placeholder="Tuliskan pengalaman nyata Anda di sini secara jujur. Teks disimpan di memori browser Anda..." required></textarea>
+            </div>
+
+            <button type="submit" class="save-reflection-btn">Simpan Catatan Refleksi</button>
+          </form>
+        </div>
+
+        <!-- Saved Reflections List -->
+        <div class="section-title">
+          <h3>Catatan Terbaca</h3>
+        </div>
+        <div class="reflections-list" id="reflections-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Load Data and Logic scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
